@@ -37,7 +37,8 @@ class OrderViewModel(
 
     fun loadOrders() {
         viewModelScope.launch {
-            isLoading = true; errorMessage = null
+            isLoading = true
+            errorMessage = null
             getOrdersUseCase()
                 .onSuccess { orders = it }
                 .onFailure { errorMessage = it.message }
@@ -47,9 +48,13 @@ class OrderViewModel(
 
     fun placeOrder(addressId: String, paymentMethodId: String, shippingMethod: String = "standard") {
         viewModelScope.launch {
-            isLoading = true; errorMessage = null
+            isLoading = true
+            errorMessage = null
             placeOrderUseCase(addressId, paymentMethodId, shippingMethod)
-                .onSuccess { currentOrder = it; _orderPlaced.emit(it) }
+                .onSuccess {
+                    currentOrder = it
+                    _orderPlaced.emit(it)
+                }
                 .onFailure { errorMessage = it.message }
             isLoading = false
         }
@@ -57,7 +62,8 @@ class OrderViewModel(
 
     fun getOrderDetail(orderId: String) {
         viewModelScope.launch {
-            isLoading = true; errorMessage = null
+            isLoading = true
+            errorMessage = null
             getOrderDetailUseCase(orderId)
                 .onSuccess { currentOrder = it }
                 .onFailure { errorMessage = it.message }
@@ -67,7 +73,8 @@ class OrderViewModel(
 
     fun trackOrder(orderId: String) {
         viewModelScope.launch {
-            isLoading = true; errorMessage = null
+            isLoading = true
+            errorMessage = null
             trackOrderUseCase(orderId)
                 .onSuccess { trackingEvents = it }
                 .onFailure { errorMessage = it.message }

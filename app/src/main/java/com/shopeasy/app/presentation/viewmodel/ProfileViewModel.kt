@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.shopeasy.app.data.local.DataStoreManager
 import com.shopeasy.app.domain.model.*
 import com.shopeasy.app.domain.usecase.*
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -19,7 +20,8 @@ class ProfileViewModel(
     private val deleteAddressUseCase: DeleteAddressUseCase,
     private val getPaymentMethodsUseCase: GetPaymentMethodsUseCase,
     private val addPaymentMethodUseCase: AddPaymentMethodUseCase,
-    private val deletePaymentMethodUseCase: DeletePaymentMethodUseCase
+    private val deletePaymentMethodUseCase: DeletePaymentMethodUseCase,
+    private val dataStore: DataStoreManager          // ✅ Added
 ) : ViewModel() {
 
     var user by mutableStateOf<User?>(null)
@@ -33,16 +35,41 @@ class ProfileViewModel(
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    // ✅ Local cached values for pre-filling edit forms
+    var localEmail by mutableStateOf("")
+        private set
+    var localName by mutableStateOf("")
+        private set
+
     private val _operationSuccess = MutableSharedFlow<String>()
     val operationSuccess = _operationSuccess.asSharedFlow()
 
-    init { loadProfile() }
+    init {
+        loadProfile()
+        loadLocalUserData()   // Load from DataStore for form defaults
+    }
+
+    // ✅ Load data from DataStore (one‑time snapshot)
+    private fun loadLocalUserData() {
+        viewModelScope.launch {
+            localEmail = dataStore.getUserEmail() ?: ""
+            localName = dataStore.getUserName() ?: ""
+        }
+    }
 
     fun loadProfile() {
         viewModelScope.launch {
-            isLoading = true; errorMessage = null
+            isLoading = true
+            errorMessage = null
             getProfileUseCase()
-                .onSuccess { user = it }
+                .onSuccess { user ->
+                    this@ProfileViewModel.user = user
+                    // ✅ Keep DataStore in sync with latest backend data
+                    dataStore.updateUserProfile(user.email, user.fullName)
+                    // Also update local cached values
+                    localEmail = user.email
+                    localName = user.fullName
+                }
                 .onFailure { errorMessage = it.message }
             isLoading = false
         }
@@ -52,12 +79,20 @@ class ProfileViewModel(
         viewModelScope.launch {
             isLoading = true
             updateProfileUseCase(fullName, phone, avatarUrl)
-                .onSuccess { user = it; _operationSuccess.emit("Profile updated") }
+                .onSuccess { updatedUser ->
+                    user = updatedUser
+                    // ✅ Update local DataStore with new name/email
+                    dataStore.updateUserProfile(updatedUser.email, updatedUser.fullName)
+                    localEmail = updatedUser.email
+                    localName = updatedUser.fullName
+                    _operationSuccess.emit("Profile updated")
+                }
                 .onFailure { errorMessage = it.message }
             isLoading = false
         }
     }
 
+    // Address & Payment methods unchanged…
     fun loadAddresses() {
         viewModelScope.launch {
             getAddressesUseCase()
@@ -70,7 +105,10 @@ class ProfileViewModel(
         viewModelScope.launch {
             isLoading = true
             addAddressUseCase(request)
-                .onSuccess { loadAddresses(); _operationSuccess.emit("Address added") }
+                .onSuccess {
+                    loadAddresses()
+                    _operationSuccess.emit("Address added")
+                }
                 .onFailure { errorMessage = it.message }
             isLoading = false
         }
@@ -79,7 +117,10 @@ class ProfileViewModel(
     fun deleteAddress(id: String) {
         viewModelScope.launch {
             deleteAddressUseCase(id)
-                .onSuccess { loadAddresses(); _operationSuccess.emit("Address deleted") }
+                .onSuccess {
+                    loadAddresses()
+                    _operationSuccess.emit("Address deleted")
+                }
                 .onFailure { errorMessage = it.message }
         }
     }
@@ -96,7 +137,10 @@ class ProfileViewModel(
         viewModelScope.launch {
             isLoading = true
             addPaymentMethodUseCase(request)
-                .onSuccess { loadPaymentMethods(); _operationSuccess.emit("Payment method added") }
+                .onSuccess {
+                    loadPaymentMethods()
+                    _operationSuccess.emit("Payment method added")
+                }
                 .onFailure { errorMessage = it.message }
             isLoading = false
         }
@@ -105,7 +149,10 @@ class ProfileViewModel(
     fun deletePaymentMethod(id: String) {
         viewModelScope.launch {
             deletePaymentMethodUseCase(id)
-                .onSuccess { loadPaymentMethods(); _operationSuccess.emit("Payment method deleted") }
+                .onSuccess {
+                    loadPaymentMethods()
+                    _operationSuccess.emit("Payment method deleted")
+                }
                 .onFailure { errorMessage = it.message }
         }
     }

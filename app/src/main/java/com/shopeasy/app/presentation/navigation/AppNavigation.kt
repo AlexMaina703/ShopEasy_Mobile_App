@@ -28,7 +28,10 @@ fun AppNavigation(navController: NavHostController = rememberNavController()) {
             val authViewModel: AuthViewModel = koinViewModel()
             SplashScreen(navController, authViewModel)
         }
-        composable(Screen.Onboarding.route) { OnboardingScreen(navController) }
+        composable(Screen.Onboarding.route) {
+            val authViewModel: AuthViewModel = koinViewModel()
+            OnboardingScreen(navController, authViewModel)
+        }
         composable(Screen.Login.route) {
             val authViewModel: AuthViewModel = koinViewModel()
             LoginScreen(navController, authViewModel)

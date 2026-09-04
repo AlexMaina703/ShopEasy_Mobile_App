@@ -78,12 +78,12 @@ val useCaseModule = module {
 }
 
 val viewModelModule = module {
-    viewModel { AuthViewModel(get(), get(), get(), get(), get(), get(), get()) }
-    viewModel { HomeViewModel(get(), get()) }
+    viewModel { AuthViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { HomeViewModel(get(), get(), get()) }
     viewModel { ProductViewModel(get(), get(), get(), get()) }
     viewModel { CartViewModel(get(), get(), get(), get(), get()) }
     viewModel { OrderViewModel(get(), get(), get(), get()) }
-    viewModel { ProfileViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { ProfileViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
     viewModel { WishlistViewModel(get(), get(), get()) }
     viewModel { NotificationViewModel(get(), get(), get(), get(), get()) }
 }
