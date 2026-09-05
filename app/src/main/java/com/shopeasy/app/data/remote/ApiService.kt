@@ -1,6 +1,7 @@
 package com.shopeasy.app.data.remote
 
 import com.shopeasy.app.domain.model.*
+import kotlinx.serialization.json.JsonElement
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -90,7 +91,7 @@ interface ApiService {
 
     // Orders
     @GET("api/orders")
-    suspend fun getOrders(): Response<BaseResponse<Map<String, Any>>>
+    suspend fun getOrders(): Response<BaseResponse<Any>>
 
     @POST("api/orders")
     suspend fun placeOrder(@Body request: PlaceOrderRequest): Response<BaseResponse<Order>>
