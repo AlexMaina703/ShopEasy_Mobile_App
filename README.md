@@ -59,24 +59,6 @@ ShopEasy is backed by a **Ktor server** developed specifically for this applicat
 
 The backend is responsible for functionality such as:
 
-* User authentication
-* User management
-* Products
-* Shopping carts
-* Orders
-* Addresses
-* Payment methods
-* API responses and business logic
-
-This project therefore serves as both an **Android application project** and a practical implementation of a **full-stack e-commerce system**.
-
-## 🎯 Purpose
-
-The main purpose of ShopEasy is to gain practical experience in building a complete e-commerce application while exploring how a modern Android application communicates with a custom backend.
-
-It also demonstrates the process of taking an idea from a backend API to a functional Android client using **Kotlin and Jetpack Compose**.
-
-## 📌 Project Status
 
 This project is actively being developed and improved as new features, UI improvements, and backend functionality are added.
 
