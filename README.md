@@ -34,32 +34,6 @@ The project was created to explore and implement the core functionality required
 
 ## 🏗️ Architecture
 
-The application follows a layered architecture designed to separate responsibilities and make the codebase easier to maintain and extend.
-
-```text
-UI / Presentation
-       ↓
-ViewModel
-       ↓
-Use Cases
-       ↓
-Repository
-       ↓
-Data Sources
-   ↙        ↘
-Remote      Local
-(Ktor API)  (Room/DataStore)
-```
-
-The Android application communicates with the custom **Ktor server** through REST APIs.
-
-## 🔗 Backend
-
-ShopEasy is backed by a **Ktor server** developed specifically for this application.
-
-The backend is responsible for functionality such as:
-
-
 This project is actively being developed and improved as new features, UI improvements, and backend functionality are added.
 
 ---
