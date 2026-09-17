@@ -18,20 +18,6 @@ The project was created to explore and implement the core functionality required
 * **Coroutines & Flow**
 * **Git & GitHub**
 
-## 📱 Features
-
-* User registration and authentication
-* Product browsing
-* Product details
-* Shopping cart management
-* User profile management
-* Address management
-* Payment method management
-* Checkout
-* Order management
-* Local data persistence
-* Communication with a custom Ktor backend
-
 ## 🏗️ Architecture
 
 This project is actively being developed and improved as new features, UI improvements, and backend functionality are added.
