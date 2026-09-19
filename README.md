@@ -10,18 +10,3 @@ The project was created to explore and implement the core functionality required
 * **Jetpack Compose**
 * **Material 3**
 * **Ktor** — Backend server
-* **REST APIs**
-* **Retrofit** — API communication
-* **Room** — Local data storage
-* **DataStore** — Local preferences and session data
-* **MVVM / Clean Architecture**
-* **Coroutines & Flow**
-* **Git & GitHub**
-
-## 🏗️ Architecture
-
-This project is actively being developed and improved as new features, UI improvements, and backend functionality are added.
-
----
-
-**Built with Kotlin ❤️ and Jetpack Compose**
